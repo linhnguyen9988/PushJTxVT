@@ -12,7 +12,7 @@ html.auth-artwork body > .container-fluid.flex-grow-1 {
   min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; justify-content: flex-end;
   padding: max(28px, env(safe-area-inset-top)) max(2.2vw, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) 24px;
-  background: #142b3f url('/img/login.jpeg') center center / cover no-repeat;
+  background: #142b3f url('/img/login.png') center center / cover no-repeat;
 }
 .auth-panel { width: 26%; min-width: 330px; max-width: 440px; position: relative; }
 .auth-panel > .auth-panel-card {

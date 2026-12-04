@@ -45,7 +45,7 @@ async function upsertPartJourneyRowUnsafe(childBill, t) {
     }
 }
 
-async function createPartReturnOrder(billCode) {
+async function createPartReturnOrder(billCode, { throwOnError = false } = {}) {
     const childBill = billCode + '-001';
     try {
         await db.promise().query('UPDATE orders SET part_sign = 1 WHERE realjtbillcode = ?', [billCode]);
@@ -59,6 +59,7 @@ async function createPartReturnOrder(billCode) {
             [childBill, billCode, billCode, childBill]
         );
     } catch (e) {
+        if (throwOnError) throw e;
         console.error('[Webhook J&T] Lỗi tạo đơn hoàn 1 phần:', e.message);
     }
 }
