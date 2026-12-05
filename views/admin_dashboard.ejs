@@ -428,6 +428,7 @@
       <div class="subtitle">Quản lý hệ thống TV Ship</div>
     </div>
     <div class="d-flex gap-2 flex-wrap">
+      <button class="btn-ghost" type="button" data-bs-toggle="modal" data-bs-target="#reconciliationModal"><i class="fas fa-balance-scale"></i> So sánh đối soát</button>
       <button class="btn-ghost" onclick="openExportModal(null, null)">
         <i class="fas fa-file-excel"></i> Xuất Excel
       </button>
@@ -522,6 +523,7 @@
               <span class="slider"></span>
             </label>
           </div>
+          <%- include('partials/admin_message_paste') %>
           <div class="reg-lock-row" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--border);">
             <div>
               <div class="lbl">Tuyến Biên Hòa</div>
@@ -709,7 +711,7 @@
           <select id="targetUserSelect" class="form-select">
             <option value="">— Tìm hoặc chọn User —</option>
             <% users.forEach(u => { %>
-            <option value="<%= u.id %>"><%= u.username %> - <%= u.fullname || '' %></option>
+            <option value="<%= u.id %>"><%= u.shopname || u.fullname || 'Chưa đặt tên shop' %> · <%= u.username %></option>
             <% }) %>
           </select>
         </div>
@@ -1316,4 +1318,5 @@
   }
 </script>
 
+<%- include('partials/admin_reconciliation') %>
 <%- include('partials/footer', { active: 'admin_dashboard' }) %>

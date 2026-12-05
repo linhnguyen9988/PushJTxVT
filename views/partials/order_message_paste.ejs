@@ -1,0 +1,17 @@
+<style>
+ #messagePasteBox { border:1px solid var(--brand-200,var(--bs-border-color)); background:var(--brand-50,var(--bs-tertiary-bg)); border-radius:10px; padding:12px; margin-bottom:16px; }
+ #messagePasteBox textarea { width:100%; box-sizing:border-box; display:block; min-height:90px; max-height:230px; resize:vertical; background:var(--surface-card,var(--bs-body-bg)); color:var(--ink-900,var(--bs-body-color)); }
+ #messagePasteBox .mp-help { font-size:13px; color:var(--ink-500,var(--bs-secondary-color)); }
+ #messagePasteBox .mp-status { font-size:14px; white-space:pre-line; margin-top:8px; }
+ .message-paste-missing { border-color:#d69b24 !important; box-shadow:0 0 0 1px #d69b2420; }
+</style>
+<section id="messagePasteBox" hidden aria-label="Điền nhanh từ tin nhắn">
+ <label for="messagePasteText" class="fw-bold mb-1"><i class="fas fa-paste me-1"></i>Dán tin nhắn chốt đơn</label>
+ <div class="mp-help mb-2">Dán thông tin một người nhận từ Zalo, Facebook hoặc TikTok. Kiểm tra lại các ô được điền trước khi lên đơn.</div>
+ <textarea id="messagePasteText" class="form-control" maxlength="12000" placeholder="Nguyễn Thị Lan · 0901234567&#10;Địa chỉ: 12 Lê Lợi, phường Tam Hiệp, Biên Hòa, Đồng Nai&#10;Tên hàng: Áo dài · COD: 147k"></textarea>
+ <div class="d-flex gap-2 align-items-center flex-wrap mt-2"><button id="messagePasteRun" type="button" class="btn btn-sm btn-primary">Bóc tách & điền form</button><button id="messagePasteClear" type="button" class="btn btn-sm btn-outline-secondary">Xóa tin nhắn</button><small class="mp-help">Phần chưa rõ sẽ để bạn nhập/chọn tiếp.</small></div>
+ <div id="messagePasteStatus" class="mp-status" role="status" aria-live="polite"></div>
+ <div id="messagePasteAddressPicker"></div>
+</section>
+<script src="/js/jt-address-picker.js" defer></script>
+<script src="/js/order-message-paste.js?v=20261205-1" defer></script>

@@ -4,6 +4,8 @@ const publicRoutes = [
 ];
 
 const protectedRoutes = [
+    require('./messageOrder.routes'),
+    require('./reconciliation.routes'),
     require('./admin.routes'),
     require('./account.routes'),
     require('./customers.routes'),
